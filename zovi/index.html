@@ -1,0 +1,68 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Зови — приглашения на свидания</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;padding:0 5%;font:16px/1.5 Arial;color:#381922;background:#fff9ee;--red:#cf243c}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:88px;border-bottom:1px solid #40162225}a{color:inherit;text-decoration:none}.logo{font:bold italic 43px Georgia;letter-spacing:-3px;color:var(--red)}button,.btn{font:bold 16px Arial;cursor:pointer;background:var(--red);color:white;border:none;border-radius:40px;padding:18px 27px;transition:.22s;overflow-wrap:anywhere;display:inline-block}button:hover,.btn:hover{transform:translateY(-3px);filter:brightness(.93)}.line{color:inherit;background:transparent;border:1px solid;padding:12px 19px}.plain{color:inherit;background:none;padding:12px;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:5vh 0}h1,h2,h3{font:normal clamp(55px,6.6vw,99px)/.98 Georgia;letter-spacing:-.06em;margin:24px 0}i{color:var(--red)}p{font-size:18px;white-space:pre-line}article p{max-width:390px;margin:26px 0 34px}small{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}aside{background-color:#ffd9df;background-image:linear-gradient(90deg,#ff9bad45 50%,transparent 50%),linear-gradient(#ff9bad45 50%,transparent 50%);background-size:50px 50px;min-height:570px;border-radius:32px;display:grid;place-items:center;padding:46px 8%;position:relative}.paper{width:min(100%,370px);padding:36px 24px;text-align:center;background:#fffaed;color:#6b1525;box-shadow:0 16px 40px #68152c22;border-radius:8px;outline:1px dashed currentColor;outline-offset:-11px;overflow-wrap:anywhere;animation:show .45s}.hero{rotate:5deg;position:relative}.hero:before{content:'';position:absolute;top:-16px;left:34%;width:32%;height:34px;background:#ffe5a7bb;rotate:-11deg}svg{display:block;width:75%;margin:12px auto;animation:float 3s ease-in-out infinite}h2{font-size:44px;letter-spacing:-.045em}h3{font-size:32px;line-height:1.08}.paper button{margin:5px;max-width:95%}.paper p{font-size:16px}.t1{background:#191829;color:#ffdea6;font-family:Georgia;--red:#835599}.t2{background:#e2eeff;color:#203fa6;--red:#2049cb;border-radius:35px}.t2 h3,.t3 h3{font:bold 30px Arial}.t3{background:#e0ff72;color:#181218;--red:#171717;box-shadow:7px 7px black}.t3 button{border-radius:0}.t1 svg{display:none}.art{font-size:78px;margin:14px;animation:float 2s infinite}.box{max-width:550px;margin:6vh auto;text-align:center;overflow-wrap:anywhere}.box aside{padding:30px 5%}input,textarea,select{width:100%;padding:13px;border:1px solid #dec8bd;background:#fffefa;border-radius:12px;font:16px Arial;color:inherit;margin:5px 0 14px;min-width:0}label{display:block;font-size:14px;font-weight:bold;flex:1;min-width:0}.edit{align-items:start}.edit aside{position:sticky;top:20px}form button{width:100%}textarea{resize:vertical}.foot{border-top:1px solid #49212c33;padding:22px 0;font-size:14px}b{color:var(--red)}.heart{position:fixed;bottom:0;pointer-events:none;color:#f12a55;animation:up 2s forwards} @keyframes up{to{transform:translateY(-105vh) rotate(100deg);opacity:0}}@keyframes show{from{opacity:0;transform:translateY(12px) scale(.96)}}@keyframes float{50%{transform:translateY(-6px) rotate(2deg)}}@media(max-width:780px){.grid{grid-template-columns:100%;gap:35px}aside{min-height:440px}.edit aside{position:static}header{height:72px}article{text-align:center}article p{margin:20px auto}.hero{rotate:3deg}.paper{padding:30px 17px}.row button{padding:13px}.foot{flex-wrap:wrap}h1{font-size:clamp(47px,12vw,76px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<header><a class=logo href="./">зови♥</a><a href="./#/edit" class="btn line">Создать приглашение</a></header><main></main>
+<script>
+const main=document.querySelector('main'),route=location.hash.slice(1).split('?')[0]||'/',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const cherry='<svg viewBox="0 0 260 172"><path d="M75 103Q116 76 129 19Q136 69 189 100" fill="none" stroke="#435c33" stroke-width="6"/><path d="M130 20Q182 -12 211 37Q153 49 130 20M130 20Q84 -7 57 30Q96 51 130 20" fill="#69944a"/>'+[80,180].map((x,i)=>'<g transform="translate('+x+' 115)"><circle r="51" fill="'+(i?'#fb5560':'#df213b')+'"/><path d="M-34 -17q5 -11 17 -13" stroke="#ffafa6" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#45151c" transform="translate('+(i?-12:12)+' 0)"><ellipse cx="-15" rx="4" ry="7"/><ellipse cx="15" rx="4" ry="7"/><path d="M-7 9q7 12 14 0" fill="none" stroke="#45151c" stroke-width="3"/><ellipse cx="-26" cy="10" rx="8" ry="4" fill="#ff99a2"/><ellipse cx="26" cy="10" rx="8" ry="4" fill="#ff99a2"/></g></g>').join('')+'<text x="114" y="86" fill="#db1836" font-size="32">♥</text></svg>'
+let date=new Date();date.setDate(date.getDate()+3);date.setHours(19,0,0,0)
+let d={mode:'0',theme:'0',who:'Аня',from:'Саша',title:'Пойдём со мной на свидание?',note:'Мне нравится, как ты смеёшься. Хочу услышать это вживую.',question:'Что возьмём на двоих?',a:'Вишнёвый пирог',b:'Два эклера',when:new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,16),place:'Кофейня у парка',gift:'С меня ещё и прогулка до самого красивого заката в городе.'},pick=0
+const art=()=>[cherry,'<div class=art>☾ ✧</div>','<div class=art>🐈‍⬛</div>','<div class=art>👀</div>'][d.theme]
+function hearts(){for(let i=0;i<20;i++){let el=document.createElement('span');el.className='heart';el.textContent='♥';el.style.cssText='left:'+Math.random()*95+'%;font-size:'+(12+25*Math.random())+'px;animation-delay:'+Math.random()*.4+'s';document.body.append(el);setTimeout(()=>el.remove(),2500)}}
+const endpoint='https://script.google.com/macros/s/AKfycbwrg6KZXN1LqP_OSsH4kbTkrj0Cnr0WWYpQuwEyuocf_6h-HIyscJtSwNUETqpf_zsX/exec'
+window.onhashchange=()=>location.reload()
+async function api(path,data){
+ if(path==='bot')return {bot:'ZoviDateBot'}
+ const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({path,data})})
+ const result=await res.json()
+ if(result.error)throw Error(result.error)
+ return result
+}
+function home(){main.innerHTML='<div class=grid><article><small>♥ &nbsp; Одно приглашение · 99 ₽</small><h1>Позови<br><i>на свидание</i></h1><p>Придумай вопрос, спрячь сюрприз и отправь историю по ссылке. В конце останется только дождаться ответа.</p><a class=btn href="./#/edit">Создать приглашение &nbsp; →</a> <button class=plain onclick="demo()">▷ Пример</button></article><aside><section class="paper hero"><small>Для Ани &nbsp; ♥ &nbsp; от Саши</small>'+cherry+'<h2>Пойдём на<br><i>свидание?</i></h2><button onclick="demo()">Открыть письмо</button></section></aside></div><div class="foot row"><span>Четыре стиля · Любой за 99 ₽</span><a href="./#/edit?hint">Хочу намекнуть ему ↗</a></div>'}
+function demo(){main.innerHTML='<div class=box><aside></aside><br><a class=btn href="./#/edit">Создать своё →</a></div>';story(0);scrollTo(0,0)}
+const field=(k,label,n,type='text')=>'<label>'+label+(n>=100?'<textarea rows=2 maxlength='+n+' name='+k+' '+(k==='note'?'':'required')+'>'+esc(d[k])+'</textarea>':'<input required name='+k+' maxlength='+n+' type='+type+' value="'+esc(d[k])+'">')+'</label>'
+function editor(){
+main.innerHTML='<div class="grid edit"><form><h2>Твоя история</h2><label>Сценарий<select name=mode><option value=0>Зову на свидание</option><option value=1>Намекаю, чтобы он позвал</option></select></label><label>Стиль<select name=theme><option value=0>Вишни · романтика</option><option value=1>Полночь · минимализм</option><option value=2>Котик · нежность</option><option value=3>Мем · без намёков</option></select></label><div class=row>'+field('who','Кому',24)+field('from','От кого',24)+'</div>'+field('note','Личное письмо',300)+field('question','Вопрос на разогрев',100)+'<div class=row>'+field('a','Первый вариант',40)+field('b','Второй вариант',40)+'</div>'+field('title','Главный вопрос',100)+field('when','Когда',16,'datetime-local')+field('place','Где',60)+field('gift','Сюрприз после «да»',180)+'<p>Ссылка действует 30 дней. Содержимое увидит каждый, у кого есть ссылка.</p><button>Получить ссылку →</button><p id=err></p></form><aside></aside></div>'
+const f=document.querySelector('form')
+f.oninput=e=>{
+if(e.target.name==='mode'){
+let hint=f.elements.mode.value==='1'
+f.elements.title.value=hint?'Когда ты уже позовёшь меня на свидание?':'Пойдём со мной на свидание?'
+;[f.elements.who.value,f.elements.from.value]=[f.elements.from.value,f.elements.who.value]
+}
+d=Object.fromEntries(new FormData(f));story(({question:1,a:1,b:1,title:2,place:2,when:2,gift:3})[e.target.name]||0)}
+if(location.hash.endsWith('?hint')){f.elements.mode.value='1';f.elements.mode.dispatchEvent(new Event('input',{bubbles:true}))}else story(0)
+f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;try{let r=await api('new',d);location.href='#/s/'+r.secret}catch{document.querySelector('#err').textContent='Не удалось создать приглашение. Проверь поля и соединение.';f.querySelector('button').disabled=false}}
+}
+const live=route.startsWith('/i/'),labels={yes:'Да, хочу!',plan:'Беру организацию на себя!',later:'Давай в другой раз',no:'Нет, спасибо'}
+function story(n,msg){
+const hint=d.mode==='1',dateText=new Date(d.when).toLocaleString('ru',{dateStyle:'long',timeStyle:'short'})
+let body=[
+'<h3>'+esc(d.who)+', тебе письмо!</h3><p>'+esc(d.note)+'</p><p>♥ '+esc(d.from)+'</p><button onclick="story(1);hearts()">Читаю дальше →</button>',
+'<h3>'+esc(d.question)+'</h3>'+[d.a,d.b].map((x,i)=>'<button onclick="pick='+i+';story(2);hearts()">'+esc(x)+'</button>').join(''),
+'<p>«'+esc([d.a,d.b][pick])+'» — записано ♥</p><h3>'+esc(d.title)+'</h3><p>'+(hint?'Вот моя идея<br>':'')+esc(dateText)+'<br>'+esc(d.place)+'</p><textarea id=reply maxlength=240 placeholder="Можно добавить пару слов"></textarea>'+[hint?'plan':'yes','later','no'].map((a,i)=>'<button class="'+(i?'plain':'')+'" data-answer="'+a+'" onclick="answer(this)">'+labels[a]+'</button>').join(''),
+'<h3>Ура! А вот и сюрприз</h3><p>'+esc(d.gift)+'</p><p>'+esc(d.place)+'<br>'+esc(dateText)+'</p>',
+'<h3>'+esc(msg)+'</h3>'
+][n]
+document.querySelector('aside').innerHTML='<section class="paper t'+d.theme+'"><small>'+(n<3?['01 / 03','02 / 03','03 / 03'][n]:'♥')+'</small>'+art()+body+(!live&&n>=3?'<button onclick="story(0)">Ещё раз</button>':'')+'</section>'
+}
+async function answer(btn){
+let a=btn.dataset.answer
+if(live){document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true)
+try{await api(route.slice(1),{answer:a,pick,text:document.querySelector('#reply').value})}catch(e){if(e.message==='409')return story(4,'Ответ уже получен');document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=false);return alert('Не удалось отправить. Попробуй ещё раз.')}}
+if(a==='yes'||a==='plan'){hearts();story(3)}else story(4,live?'Спасибо за ответ!':'Конец истории')
+}
+async function copyLink(b){let input=b.previousElementSibling;input.select();try{await navigator.clipboard.writeText(input.value);b.textContent='Скопировано'}catch{b.textContent='Нажми Ctrl+C'}}
+async function openPage(){
+if(route==='/')return home()
+if(route==='/edit')return editor()
+let r=await api(route.slice(1));d=r.data
+if(live){main.innerHTML='<div class=box><aside></aside></div>';return story(r.answer?4:0,'Ответ уже получен')}
+let bot=(await api('bot')).bot
+main.innerHTML='<div class=box><small>Для '+esc(d.who)+'</small><h2>Письмо готово!</h2><p>Отправь эту ссылку</p><input readonly value="'+location.origin+location.pathname+'#/i/'+r.id+'"><button onclick="copyLink(this)">Скопировать ссылку</button><h3 id=status></h3><p id=details></p>'+(bot?'<a class=btn href="https://t.me/'+bot+'?start='+route.split('/')[2]+'" target=_blank rel=noreferrer>Получить ответ в Telegram</a>':'')+'<p>Сохрани эту страницу для себя. Здесь появится ответ. В Telegram нажми «Старт» и подожди минуту.</p><input readonly value="'+esc(location.href)+'"><button class=line onclick="copyLink(this)">Сохранить личную ссылку</button></div>'
+function show(a){document.querySelector('#status').textContent=a?labels[a.answer]:'Ждём ответа…';if(a)document.querySelector('#details').textContent=(a.answer==='no'?'':d.question+' — '+[d.a,d.b][a.pick])+'\n'+a.text}
+show(r.answer);if(!r.answer){let timer=setInterval(async()=>{if(document.hidden)return;let a=(await api(route.slice(1)).catch(()=>({}))).answer;if(a){show(a);clearInterval(timer)}},15000);setTimeout(()=>clearInterval(timer),1800000)}
+}
+if(route.startsWith('/i/')||route.startsWith('/s/'))main.innerHTML='<div class=box>Открываем письмо…</div>';openPage().catch(()=>main.innerHTML='<h2>Не удалось открыть приглашение</h2><a href="./">На главную</a>')
+</script></html>
