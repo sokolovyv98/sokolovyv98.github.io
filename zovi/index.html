@@ -23,13 +23,25 @@ async function api(path,data){
  return result
 }
 let play=location.hash.endsWith('?play')
+const quips=['Ой, щекотно!','Почти поймали!','Я на пробежке','У меня лапки','А я уже тут!','Прыг-скок!','Опа, финт ушами!','Я стесняюсь','Хвостик не поймай!','Это я так флиртую','Лови меня за ушко!','Упс, поскользнулась!','Я в домике!','Меня тут не было']
+function nextQuip(b){
+ if(!b.bag?.length){
+  b.bag=quips.slice()
+  for(let i=b.bag.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   ;[b.bag[i],b.bag[j]]=[b.bag[j],b.bag[i]]
+  }
+  if(b.bag.at(-1)===b.lastLine)b.bag.push(b.bag.shift())
+ }
+ b.lastLine=b.bag.pop()
+ return b.lastLine
+}
 function dodge(b,e){
  if(e.type==='pointerenter'&&e.pointerType!=='mouse')return
  e.preventDefault()
- const box=b.parentElement, count=Number(b.dataset.turn||0)+1
+ const box=b.parentElement
  b.dataset.side=b.dataset.side==='right'?'left':'right'
- b.dataset.turn=count
- box.querySelector('em').textContent=['Ой, щекотно!','Почти поймали!','Я на пробежке','У меня лапки'][((count-1)%4)]
+ box.querySelector('em').textContent=nextQuip(b)
 }
 function choices(hint){
  const options=play?[hint?'plan':'yes']:[hint?'plan':'yes','later','no']
