@@ -5,13 +5,32 @@
 <style>
 .tiers{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 24px}.tiers label{border:1px solid #dcbab9;border-radius:16px;padding:13px;font-size:15px;cursor:pointer;flex:1 1 155px}.tiers input{accent-color:#c62043;width:auto;margin:0 6px 0 0}.tiers label:has(:checked){background:#ffe5e8;border-color:#cf243c}.tiers span{display:block;font-weight:400;font-size:14px;margin-top:6px}.track{letter-spacing:7px;font-size:23px}.track span{display:inline-block;opacity:.22}.track .on{opacity:1;color:var(--red);animation:pop .46s backwards}.t1 .on{color:#ffb5c6}.sticker{display:inline-block;background:#ffdd91;color:#512415;padding:5px 13px;border-radius:4px;rotate:-3deg;font:bold 14px Arial;animation:pop .4s}.chase{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:9px 0 0;touch-action:pan-y}.paper .runner{position:relative;justify-self:start;margin:0;padding:11px 22px;left:50%;translate:-50% 0;min-height:44px;border:1px solid currentColor;background:transparent;color:inherit;transition:left .17s ease-out,translate .17s ease-out;touch-action:manipulation}.runner[data-side=left]{left:0;translate:0 0}.runner[data-side=right]{left:100%;translate:-100% 0}.chase em{min-height:1.35em;font:italic 16px/1.35 Georgia;pointer-events:none}.chase .runner:hover{transform:none}.paper .present{background:transparent;color:inherit;font:italic 24px Georgia}.present span{display:block;font:74px Arial;animation:float 1.5s infinite}.paper.play svg{width:53%}.play .art{font-size:52px}.play h3{margin:16px 0}.play p{margin:12px 0}.play textarea{margin:2px auto}.play .runner:focus-visible{outline:2px solid currentColor}.offer{display:inline-block;font-size:15px;font-weight:bold;color:#a91b32;padding:12px 0}.offer:hover{text-decoration:underline}@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}65%{transform:scale(1.16)}}@media(prefers-reduced-motion:reduce){.paper .runner{transition:none}}
 </style>
+<style>
+.t4{background:#ebf1d9;color:#204e3b;--red:#306649;border-radius:130px 130px 9px 9px;outline:none;border:5px double #729576;padding-top:46px}.t4 h3,.t8 h3{font-style:italic}.t5{background:#2c1421;color:#ffe9b9;--red:#b92437;outline:2px dashed #e6ac78;border-radius:0}.t5 h3{font:32px Impact,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em}.t6{background:linear-gradient(155deg,#381956,#141233);color:#affaff;--red:#c21b79;outline:1px solid #78f7ff;box-shadow:0 6px 26px #e7389699;border-radius:26px}.t6 h3{font:bold 30px monospace;text-shadow:2px 2px #a31b73}.t7{background:linear-gradient(#fff9eb,#fff9eb) padding-box,repeating-linear-gradient(45deg,#d24032 0 12px,#fff 12px 24px,#304c84 24px 36px,#fff 36px 48px) border-box;border:9px solid transparent;color:#32487d;--red:#32487d;outline:none;font-family:monospace}.t7 h3{font:bold 27px Courier New,monospace}.t8{color:#62351e;background:#ffedce;--red:#81452b;border-radius:48px;outline:2px dotted #b07040}.t5 .on,.t6 .on{color:#ff91ad}.t5 textarea,.t6 textarea{color:#261733}
+aside:has(.t4){background-color:#b8d3b6;background-image:radial-gradient(#fff7df 1.6px,transparent 2px);background-size:18px 18px}
+aside:has(.t5){background:repeating-linear-gradient(90deg,#7a1524,#b62c35 28px,#661224 50px)}
+aside:has(.t6){background:radial-gradient(ellipse at bottom,#932782,#180934 80%)}
+aside:has(.t7){background-color:#dbe7f8;background-image:linear-gradient(#6f8fba30 1px,transparent 1px),linear-gradient(90deg,#6f8fba30 1px,transparent 1px);background-size:24px 24px}
+aside:has(.t8){background-color:#d6aa7f;background-image:linear-gradient(90deg,#74421722 50%,transparent 50%),linear-gradient(#74421722 50%,transparent 50%);background-size:32px 32px}
+.rub{position:relative;isolation:isolate}.rub canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;cursor:crosshair;touch-action:none;transition:opacity .4s;z-index:2}.scratchOpt{margin:2px 0 18px}.scratchOpt input{width:auto;margin:0 9px 0 0;accent-color:#c62043}.scratchOpt span{display:block;font-weight:400;margin:4px 0 0 23px}.rub canvas:focus-visible{outline:3px solid #632280}
+</style>
 <header><a class=logo href="./">зови♥</a><a href="./#/edit" class="btn line">Создать приглашение</a></header><main></main>
 <script>
 const main=document.querySelector('main'),route=location.hash.slice(1).split('?')[0]||'/',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const cherry='<svg viewBox="0 0 260 172"><path d="M75 103Q116 76 129 19Q136 69 189 100" fill="none" stroke="#435c33" stroke-width="6"/><path d="M130 20Q182 -12 211 37Q153 49 130 20M130 20Q84 -7 57 30Q96 51 130 20" fill="#69944a"/>'+[80,180].map((x,i)=>'<g transform="translate('+x+' 115)"><circle r="51" fill="'+(i?'#fb5560':'#df213b')+'"/><path d="M-34 -17q5 -11 17 -13" stroke="#ffafa6" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#45151c" transform="translate('+(i?-12:12)+' 0)"><ellipse cx="-15" rx="4" ry="7"/><ellipse cx="15" rx="4" ry="7"/><path d="M-7 9q7 12 14 0" fill="none" stroke="#45151c" stroke-width="3"/><ellipse cx="-26" cy="10" rx="8" ry="4" fill="#ff99a2"/><ellipse cx="26" cy="10" rx="8" ry="4" fill="#ff99a2"/></g></g>').join('')+'<text x="114" y="86" fill="#db1836" font-size="32">♥</text></svg>'
 let date=new Date();date.setDate(date.getDate()+3);date.setHours(19,0,0,0)
 let d={mode:'0',theme:'0',who:'Аня',from:'Саша',title:'Пойдём со мной на свидание?',note:'Мне нравится, как ты смеёшься. Хочу услышать это вживую.',question:'Что возьмём на двоих?',a:'Вишнёвый пирог',b:'Два эклера',when:new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,16),place:'Кофейня у парка',gift:'С меня ещё и прогулка до самого красивого заката в городе.'},pick=0
-const art=()=>[cherry,'<div class=art>☾ ✧</div>','<div class=art>🐈‍⬛</div>','<div class=art>👀</div>'][d.theme]
+const picture=body=>'<svg aria-hidden="true" viewBox="0 0 240 144">'+body+'</svg>'
+const flowers=Array.from({length:7},(_,i)=>'<g transform="translate('+[52,77,92,118,144,167,192][i]+' '+[62,35,70,26,57,34,72][i]+') rotate('+(i*19)+')">'+Array.from({length:6},(_,j)=>'<ellipse cy="-12" rx="7" ry="12" transform="rotate('+60*j+')" fill="'+['#fffbed','#ffafaa','#ffdb71'][i%3]+'"/>').join('')+'<circle r="6" fill="#aa592e"/></g>').join('')
+const prints=[
+picture('<g fill="none" stroke="#326347" stroke-width="3"><path d="M52 62L134 139M77 35L128 139M92 70L118 139M118 26L122 139M144 57L105 139M167 34L116 139M192 72L112 139"/></g><path fill="#408054" d="M110 109Q76 113 55 89Q93 86 110 109M130 106Q148 82 195 92Q174 107 130 106"/>'+flowers+'<path fill="#d4564b" d="M121 111Q66 76 88 122L119 115L143 137L135 116Q176 121 152 98Z"/>'),
+picture('<g transform="translate(120 72) rotate(-12)"><rect x="-104" y="-55" width="208" height="110" rx="8" fill="#ff574e"/><path d="M-78 -55V55M78 -55V55" stroke="#260f22" stroke-width="4" stroke-dasharray="6 5"/><g fill="#280f21" text-anchor="middle" font-family="Georgia"><text y="-25" font-size="12" letter-spacing="3">КИНО ДЛЯ</text><text y="17" font-size="45" font-weight="bold">ДВОИХ</text><text y="40" font-size="16">★  ★  ★</text></g></g>'),
+picture('<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe67d"/><stop offset="1" stop-color="#fa5b91"/></linearGradient></defs><circle cx="120" cy="72" r="63" fill="url(#sun)"/><path stroke="#482465" stroke-width="4" d="M55 64H185M55 74H185M55 85H185M55 97H185M55 111H185"/><path fill="#261746" d="M0 94L52 48L103 102L155 76L184 85L216 58L240 86V144H0Z"/><path fill="#65e5ff" d="M0 108H240V112H0ZM102 117H149L179 123H76ZM53 130H177L203 136H28Z"/>'),
+picture('<g transform="rotate(9 120 70)"><rect x="34" y="21" width="172" height="104" fill="#faf6e9" stroke="#33497e" stroke-width="3"/><path d="M34 125L120 55L206 125M34 21L120 90L206 21" fill="none" stroke="#33497e" stroke-width="3"/><circle cx="120" cy="82" r="21" fill="#ce402f"/><text x="109" y="92" fill="#fff3cd" font-size="30">♥</text></g><path d="M8 16L25 29M5 41H21M219 95L235 87M220 107L238 110" stroke="#ce402f" stroke-width="4"/>'),
+picture('<g fill="none" stroke="#663821" stroke-width="4"><ellipse cx="113" cy="96" rx="96" ry="34" fill="#f3b77f"/><ellipse cx="184" cy="67" rx="28" ry="22"/><path d="M43 47Q47 116 111 116Q176 116 179 47" fill="#ffeed2"/><ellipse cx="111" cy="47" rx="68" ry="31" fill="#ffeed2"/><ellipse cx="111" cy="49" rx="58" ry="23" fill="#aa613c"/></g><path fill="#fff3d4" d="M110 64C40 41 98 27 110 44C124 27 181 41 110 64"/><g fill="#663821"><ellipse cx="97" cy="89" rx="3" ry="5"/><ellipse cx="125" cy="89" rx="3" ry="5"/></g><path d="M104 94Q111 102 118 94" stroke="#663821" fill="none" stroke-width="3"/>')
+]
+const names=['Вишни','Полночь','Котик','Мем','Полевой букет','Кино для двоих','Неоновый закат','Авиапочта','Кофейня']
+const art=()=>[cherry,'<div class=art>☾ ✧</div>','<div class=art>🐈‍⬛</div>','<div class=art>👀</div>',...prints][d.theme]
 function hearts(){for(let i=0;i<20;i++){let el=document.createElement('span');el.className='heart';el.textContent='♥';el.style.cssText='left:'+Math.random()*95+'%;font-size:'+(12+25*Math.random())+'px;animation-delay:'+Math.random()*.4+'s';document.body.append(el);setTimeout(()=>el.remove(),2500)}}
 const endpoint='https://script.google.com/macros/s/AKfycbwrg6KZXN1LqP_OSsH4kbTkrj0Cnr0WWYpQuwEyuocf_6h-HIyscJtSwNUETqpf_zsX/exec'
 window.onhashchange=()=>location.reload()
@@ -22,7 +41,54 @@ async function api(path,data){
  if(result.error)throw Error(result.error)
  return result
 }
-let play=location.hash.endsWith('?play')
+const flags=new URLSearchParams(location.hash.split('?')[1]||'')
+let play=flags.has('play'),scratch=flags.has('scratch')
+function suffix(){
+ const parts=[...(play?['play']:[]),...(scratch?['scratch']:[]),...(Number(d.theme)>3?['style='+d.theme]:[])]
+ return parts.length?'?'+parts.join('&'):''
+}
+function lottery(){
+ const card=document.querySelector('aside .paper'),c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true})
+ card.classList.add('rub')
+ const contents=document.createElement('div')
+ while(card.firstChild)contents.append(card.firstChild)
+ contents.inert=true
+ card.append(contents,c)
+ c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Сотри слой пальцем или нажми Enter, чтобы открыть письмо')
+ const w=c.width=360,h=c.height=Math.round(360*card.offsetHeight/card.offsetWidth)
+ const g=ctx.createLinearGradient(0,0,w,h)
+ ;['#bcbdd1','#fbeaff','#bbcce5','#fff1e0','#c7b5d8'].forEach((v,i)=>g.addColorStop(i/4,v))
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
+ for(let i=0;i<18000;i++){ctx.fillStyle=i%2?'#ffffff66':'#34205619';ctx.fillRect(Math.random()*w,Math.random()*h,1.4,1.4)}
+ ctx.textAlign='center';ctx.fillStyle='#653553';ctx.font='64px Georgia';ctx.fillText('♥',180,h/2-26)
+ ctx.font='italic 32px Georgia';ctx.fillText('Сотри меня',180,h/2+22)
+ ctx.font='16px Arial';ctx.fillText('пальцем или мышью',180,h/2+54)
+ let active=null,prev,done=false,last=0
+ function reveal(){
+ if(done)return
+ done=true;c.style.opacity=0;hearts()
+ setTimeout(()=>{contents.inert=false;c.remove();card.classList.remove('rub')},420)
+ }
+ function progress(){
+ const pixels=ctx.getImageData(0,0,w,h).data
+ let cleared=0,total=0
+ for(let y=5;y<h;y+=10)for(let x=5;x<w;x+=10){total++;if(pixels[(y*w+x)*4+3]<100)cleared++}
+ if(cleared/total>.44)reveal()
+ }
+ function paint(e){
+ if(done||active!==e.pointerId)return
+ const rect=c.getBoundingClientRect(),x=(e.clientX-rect.left)*w/rect.width,y=(e.clientY-rect.top)*h/rect.height
+ ctx.globalCompositeOperation='destination-out';ctx.lineWidth=65;ctx.lineCap='round'
+ ctx.beginPath();ctx.moveTo(prev?prev.x:x-.1,prev?prev.y:y);ctx.lineTo(x,y);ctx.stroke();prev={x,y}
+ if(performance.now()-last>100){last=performance.now();progress()}
+ }
+ c.onpointerdown=e=>{if(active!==null||done)return;active=e.pointerId;c.setPointerCapture(active);prev=null;paint(e)}
+ c.onpointermove=paint
+ c.onlostpointercapture=()=>{active=null;if(!done)progress()}
+ c.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();reveal()}}
+ c.onclick=e=>{if(e.detail===0)reveal()}
+}
+
 const quips=['Ой, щекотно!','Почти поймали!','Я на пробежке','У меня лапки','А я уже тут!','Прыг-скок!','Опа, финт ушами!','Я стесняюсь','Хвостик не поймай!','Это я так флиртую','Лови меня за ушко!','Упс, поскользнулась!','Я в домике!','Меня тут не было']
 function nextQuip(b){
  if(!b.bag?.length){
@@ -47,23 +113,24 @@ function choices(hint){
  const options=play?[hint?'plan':'yes']:[hint?'plan':'yes','later','no']
  return options.map((a,i)=>'<button class="'+(i?'plain':'')+'" data-answer="'+a+'" onclick="answer(this)">'+labels[a]+'</button>').join('')+(play?'<div class=chase><button type=button class=runner onpointerenter="dodge(this,event)" onpointerdown="dodge(this,event)" onclick="if(!event.detail)dodge(this,event)">Нет</button><em aria-live=polite></em></div>':'')
 }
-function home(){main.innerHTML='<div class=grid><article><small>♥ &nbsp; Приглашения от 99 ₽</small><h1>Позови<br><i>на свидание</i></h1><p>Придумай вопрос, спрячь сюрприз и отправь историю по ссылке. В конце останется только дождаться ответа.</p><a class=btn href="./#/edit">Создать приглашение &nbsp; →</a> <button class=plain onclick="demo()">▷ Пример</button></article><aside><section class="paper hero"><small>Для Ани &nbsp; ♥ &nbsp; от Саши</small>'+cherry+'<h2>Пойдём на<br><i>свидание?</i></h2><button onclick="demo()">Открыть письмо</button></section></aside></div><div class="foot row"><span>Классика · 99 ₽</span><a class=offer href="./#/edit?play">Безотказный · 150 ₽ &nbsp; ↗</a><a href="./#/edit?hint">Хочу намекнуть ему ↗</a></div>'}
+function home(){main.innerHTML='<div class=grid><article><small>♥ &nbsp; 9 стилей · от 99 ₽</small><h1>Позови<br><i>на свидание</i></h1><p>Придумай вопрос, спрячь сюрприз и отправь историю по ссылке. В конце останется только дождаться ответа.</p><a class=btn href="./#/edit">Создать приглашение &nbsp; →</a> <button class=plain onclick="demo()">▷ Пример</button></article><aside><section class="paper hero"><small>Для Ани &nbsp; ♥ &nbsp; от Саши</small>'+cherry+'<h2>Пойдём на<br><i>свидание?</i></h2><button onclick="demo()">Открыть письмо</button></section></aside></div><div class="foot row"><span>Классика · 99 ₽</span><a class=offer href="./#/edit?play">Безотказный · 150 ₽ &nbsp; ↗</a><a href="./#/edit?hint">Хочу намекнуть ему ↗</a></div>'}
 function demo(){main.innerHTML='<div class=box><aside></aside><br><a class=btn href="./#/edit">Создать своё →</a></div>';story(0);scrollTo(0,0)}
 const field=(k,label,n,type='text')=>'<label>'+label+(n>=100?'<textarea rows=2 maxlength='+n+' name='+k+' '+(k==='note'?'':'required')+'>'+esc(d[k])+'</textarea>':'<input required name='+k+' maxlength='+n+' type='+type+' value="'+esc(d[k])+'">')+'</label>'
 function editor(){
-main.innerHTML='<div class="grid edit"><form><h2>Твоя история</h2><div class=tiers><label><input type=radio name=tier value=basic checked>Классика · 99 ₽<span>Да, нет или другое время</span></label><label><input type=radio name=tier value=play>Безотказный · 150 ₽<span>«Нет» убегает и подшучивает. После «Да» откроется подарок с твоей запиской.</span></label></div><label>Сценарий<select name=mode><option value=0>Зову на свидание</option><option value=1>Намекаю, чтобы он позвал</option></select></label><label>Стиль<select name=theme><option value=0>Вишни · романтика</option><option value=1>Полночь · минимализм</option><option value=2>Котик · нежность</option><option value=3>Мем · без намёков</option></select></label><div class=row>'+field('who','Кому',24)+field('from','От кого',24)+'</div>'+field('note','Личное письмо',300)+field('question','Вопрос на разогрев',100)+'<div class=row>'+field('a','Первый вариант',40)+field('b','Второй вариант',40)+'</div>'+field('title','Главный вопрос',100)+field('when','Когда',16,'datetime-local')+field('place','Где',60)+field('gift','Сюрприз после «да»',180)+'<p>Ссылка действует 30 дней. Содержимое увидит каждый, у кого есть ссылка.</p><button>Получить ссылку →</button><p id=err></p></form><aside></aside></div>'
+main.innerHTML='<div class="grid edit"><form><h2>Твоя история</h2><div class=tiers><label><input type=radio name=tier value=basic checked>Классика · 99 ₽<span>Да, нет или другое время</span></label><label><input type=radio name=tier value=play>Безотказный · 150 ₽<span>«Нет» убегает и подшучивает. После «Да» откроется подарок с твоей запиской.</span></label></div><label>Сценарий<select name=mode><option value=0>Зову на свидание</option><option value=1>Намекаю, чтобы он позвал</option></select></label><label>Стиль · 9 вариантов<select name=theme><option value=0>Вишни · романтика</option><option value=1>Полночь · минимализм</option><option value=2>Котик · нежность</option><option value=3>Мем · без намёков</option>'+names.slice(4).map((v,i)=>'<option value="'+(i+4)+'">'+v+'</option>').join('')+'</select></label><label class=scratchOpt><input type=checkbox name=scratch>Стираемая открытка<span>Потри серебристый слой, чтобы открыть письмо.</span></label><div class=row>'+field('who','Кому',24)+field('from','От кого',24)+'</div>'+field('note','Личное письмо',300)+field('question','Вопрос на разогрев',100)+'<div class=row>'+field('a','Первый вариант',40)+field('b','Второй вариант',40)+'</div>'+field('title','Главный вопрос',100)+field('when','Когда',16,'datetime-local')+field('place','Где',60)+field('gift','Сюрприз после «да»',180)+'<p>Ссылка действует 30 дней. Содержимое увидит каждый, у кого есть ссылка.</p><button>Получить ссылку →</button><p id=err></p></form><aside></aside></div>'
 const f=document.querySelector('form')
 f.elements.tier.value=play?'play':'basic'
 f.oninput=e=>{
+scratch=f.elements.scratch.checked
 play=f.elements.tier.value==='play'
 if(e.target.name==='mode'){
 let hint=f.elements.mode.value==='1'
 f.elements.title.value=hint?'Когда ты уже позовёшь меня на свидание?':'Пойдём со мной на свидание?'
 ;[f.elements.who.value,f.elements.from.value]=[f.elements.from.value,f.elements.who.value]
 }
-d=Object.fromEntries(new FormData(f));story(({tier:play?2:0,question:1,a:1,b:1,title:2,place:2,when:2,gift:3})[e.target.name]||0)}
+d=Object.fromEntries(new FormData(f));story(({tier:play?2:0,question:1,a:1,b:1,title:2,place:2,when:2,gift:3})[e.target.name]||0);if(scratch&&e.target.name==="scratch"){lottery();if(innerWidth<781)document.querySelector("aside").scrollIntoView({block:"start"})}}
 if(location.hash.endsWith('?hint')){f.elements.mode.value='1';f.elements.mode.dispatchEvent(new Event('input',{bubbles:true}))}else story(play?2:0)
-f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;try{let r=await api('new',d);location.href='#/s/'+r.secret+(play?'?play':'')}catch{document.querySelector('#err').textContent='Не удалось создать приглашение. Проверь поля и соединение.';f.querySelector('button').disabled=false}}
+f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;try{let r=await api('new',{...d,theme:+d.theme>3?'0':d.theme});location.href='#/s/'+r.secret+suffix()}catch{document.querySelector('#err').textContent='Не удалось создать приглашение. Проверь поля и соединение.';f.querySelector('button').disabled=false}}
 }
 const live=route.startsWith('/i/'),labels={yes:'Да, хочу!',plan:'Беру организацию на себя!',later:'Давай в другой раз',no:'Нет, спасибо'}
 function story(n,msg){
@@ -89,10 +156,10 @@ async function copyLink(b){let input=b.previousElementSibling;input.select();try
 async function openPage(){
 if(route==='/')return home()
 if(route==='/edit')return editor()
-let r=await api(route.slice(1));d=r.data
-if(live){main.innerHTML='<div class=box><aside></aside></div>';return story(r.answer?4:0,'Ответ уже получен')}
+let r=await api(route.slice(1));d=r.data;if(/^[4-8]$/.test(flags.get("style")))d.theme=flags.get("style")
+if(live){main.innerHTML='<div class=box><aside></aside></div>';story(r.answer?4:0,'Ответ уже получен');if(!r.answer&&scratch)lottery();return}
 let bot=(await api('bot')).bot
-main.innerHTML='<div class=box><small>Кому · '+esc(d.who)+'</small><h2>Письмо готово!</h2><p>Отправь эту ссылку</p><input readonly value="'+location.origin+location.pathname+'#/i/'+r.id+(play?'?play':'')+'"><button onclick="copyLink(this)">Скопировать ссылку</button><h3 id=status></h3><p id=details></p>'+(bot?'<a class=btn href="https://t.me/'+bot+'?start='+route.split('/')[2]+'" target=_blank rel=noreferrer>Получить ответ в Telegram</a>':'')+'<p>Сохрани эту страницу для себя. Здесь появится ответ. В Telegram нажми «Старт» и подожди минуту.</p><input readonly value="'+esc(location.href)+'"><button class=line onclick="copyLink(this)">Сохранить личную ссылку</button></div>'
+main.innerHTML='<div class=box><small>Кому · '+esc(d.who)+'</small><h2>Письмо готово!</h2><p>Отправь эту ссылку</p><input readonly value="'+location.origin+location.pathname+'#/i/'+r.id+suffix()+'"><button onclick="copyLink(this)">Скопировать ссылку</button><h3 id=status></h3><p id=details></p>'+(bot?'<a class=btn href="https://t.me/'+bot+'?start='+route.split('/')[2]+'" target=_blank rel=noreferrer>Получить ответ в Telegram</a>':'')+'<p>Сохрани эту страницу для себя. Здесь появится ответ. В Telegram нажми «Старт» и подожди минуту.</p><input readonly value="'+esc(location.href)+'"><button class=line onclick="copyLink(this)">Сохранить личную ссылку</button></div>'
 function show(a){document.querySelector('#status').textContent=a?labels[a.answer]:'Ждём ответа…';if(a)document.querySelector('#details').textContent=(a.answer==='no'?'':d.question+' — '+[d.a,d.b][a.pick])+'\n'+a.text}
 show(r.answer);if(!r.answer){let timer=setInterval(async()=>{if(document.hidden)return;let a=(await api(route.slice(1)).catch(()=>({}))).answer;if(a){show(a);clearInterval(timer)}},15000);setTimeout(()=>clearInterval(timer),1800000)}
 }
