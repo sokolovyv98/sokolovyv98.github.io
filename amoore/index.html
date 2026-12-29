@@ -28,8 +28,8 @@
 <dialog id="invite"><h2>Приглашение на вахту</h2><p>Текст сообщения для кандидата</p><textarea id="msg" rows="4">Привет! Приглашаю в Комсомольск-на-Амуре. Давай созвонимся и обсудим дату выезда и условия вахты 60/30.</textarea><div class="row"><button id="copy">Скопировать</button><a id="tg" target="_blank" rel="noopener">В Telegram ↗</a></div><p id="status"></p><button onclick="invite.close()">Закрыть</button></dialog>
 <script>
 const $=id=>document.getElementById(id),day=86400000,start=Date.parse('2026-11-26T00:00:00+05:00'),end=start+40*day;
-function tick(){
-let t=Math.max(0,Date.now()-start),d=Math.floor(t/day),f=Math.min(1,t/(40*day));
+let answered=0;function tick(){
+let t=Math.max(0,(answered||Date.now())-start),d=Math.floor(t/day),f=Math.min(1,t/(40*day));
 $('timer').innerHTML=[d,Math.floor(t/3600000)%24,Math.floor(t/60000)%60,Math.floor(t/1000)%60].map((n,i)=>'<div>'+String(n).padStart(2,'0')+'<small>'+['дней','часов','минут','секунд'][i]+'</small></div>').join('');
 $('bar').value=f;$('left').textContent=f===1?'Дедлайн прошёл':'До дедлайна · '+(40-d)+' дн.';
 $('score').textContent=(f===1?0:Math.round(90*(1-f)+(d>=22?5:0)))+'%';
@@ -48,15 +48,15 @@ const local=(t,z=5)=>new Date(t+z*3600000).toISOString(),fmt=t=>new Date(t).toLo
 $('salary').value=get('salary')||150000;
 $('salary').oninput=()=>{if($('salary').checkValidity())save('salary',$('salary').value);update()};
 function update(){
-let t=Date.now(),f=Math.max(0,Math.min(1,(t-start)/(40*day)));
+let t=answered||Date.now(),f=Math.max(0,Math.min(1,(t-start)/(40*day)));
 $('cost').textContent=$('salary').value&&$('salary').checkValidity()?Number($('salary').value*Math.max(0,t-start-22*day)/(30*day)).toLocaleString('ru',{style:'currency',currency:'RUB'}):'Укажите оклад';
 $('offer').textContent=$('score').textContent;
 $('silence').textContent=(100*f).toFixed(1).replace('.',',')+'%';
 $('bars').innerHTML=Array.from({length:7},(_,i)=>{let v=Math.min(100,Math.max(0,(t-start-(6-i)*day)/day*2.5));return '<div title="'+stamp(t-(6-i)*day)+'" style="height:'+Math.max(24,v*.73)+'px">'+Math.round(v)+'%</div>'}).join('');
-$('ural').textContent=local(t).slice(11,16);$('east').textContent=local(t,10).slice(11,16)+' (+5 ч)';
+$('ural').textContent=local(Date.now()).slice(11,16);$('east').textContent=local(Date.now(),10).slice(11,16)+' (+5 ч)';
 let dates=[.05,.5,.95].map(k=>stamp(t+(end-t)*k));
 $('scenarios').innerHTML=t>=end?'<p>Срок истёк</p>':['Оптимистичный','Базовый','Поздний'].map((v,i)=>'<div class="row line"><small>'+v+'</small><b>'+dates[i]+'</b></div>').join('')+'<p>90%-й прогнозный интервал по Челябинску<br>'+dates[0]+' — '+dates[2]+'</p>';
-$('later').textContent=Number(get('later'))>t?'Отложено до '+stamp(+get('later'))+' · на этом устройстве':'';
+$('later').textContent=false?'Отложено до '+stamp(+get('later'))+' · на этом устройстве':'';
 }
 update();setInterval(update,1000);
 let cold;
@@ -87,5 +87,43 @@ function draft(text,title){$('invite').querySelector('h2').textContent=title;$('
 $('decision').onsubmit=e=>{e.preventDefault();let i=$('action').selectedIndex,r=$('reason').value.trim(),until=Date.now()+day;
 if(i===3&&!r){$('reason').setCustomValidity('Укажите причину отказа');$('reason').reportValidity();return}
 save('later',i===1?until:0);update();$('boss').close();draft([original,'Вернусь с решением до '+stamp(until)+' по Челябинску.','Предлагаю созвониться '+$('when').value.split('T')[0].split('-').reverse().join('.')+' в '+$('when').value.slice(11)+' по Челябинску. Подтверди, пожалуйста, время.','Спасибо за отклик. Не сможем согласовать выход. Причина — '+r][i],$('action').value)};
-</script>
+const api='https://script.google.com/macros/s/AKfycbw6Ifnlimu4OIxNBuJlZ3tdMkSV83-GpLspqlYbn7QzZghBVaa9amTZbIbIHNAckQWh0w/exec';
+if(api.startsWith('https://')){
+let key=new URLSearchParams(location.hash.slice(1)).get('access'),stateAt=-1;
+if(key){history.replaceState(null,'',location.pathname);sessionStorage.setItem('pavelKey',key)}
+key=key||sessionStorage.getItem('pavelKey');
+const submit=$('decision').querySelector('button'),note=document.createElement('p'),tag=document.querySelector('.tag');tag.textContent='Проверка статуса…';
+$('decision').append(note);submit.textContent='Подтвердить решение';submit.disabled=true;
+$('reason').maxLength=800;
+const topButton=document.querySelector('.top button');
+topButton.onclick=()=> $('boss').showModal();topButton.textContent='Принять решение';
+if(!key){topButton.remove();$('decision').hidden=true;$('boss').insertAdjacentHTML('beforeend','<p>Для принятия решения откройте персональную ссылку.</p>')}
+function render(s){
+ if(!Number.isFinite(s.at)||s.at<=stateAt)return;
+ stateAt=s.at;submit.disabled=false;
+ if(!s.at){tag.textContent='Ответ не получен';return}
+ answered=s.at;tag.textContent=s.label;document.querySelector('h1').textContent=s.label;
+ document.querySelector('.stage span:nth-child(4)').textContent=s.label;
+ document.querySelector('.log div:last-child').textContent=stamp(s.at)+' · '+s.label;
+ document.querySelector('.hero b').textContent='До получения ответа';
+ document.querySelector('.stage span:last-child').style.background=s.i===0?'#abf1d3':'';
+ $('scenarios').parentElement.hidden=true;$('score').closest('article').hidden=true;
+ $('offer').parentElement.hidden=true;tick();update();
+}
+async function refresh(){try{render(await(await fetch(api+'?t='+Date.now(),{cache:'no-store'})).json())}catch{if(stateAt<0)tag.textContent='Статус недоступен'}}
+refresh();setInterval(()=>{if(!document.hidden)refresh()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+if(key)$('boss').showModal();
+$('decision').onsubmit=async e=>{
+ e.preventDefault();if(!key||stateAt<0||submit.disabled)return;
+ let i=$('action').selectedIndex;
+ if(!confirm($('action').value+'? Статус будет виден на сайте. Подробности получит только кандидат.'))return;
+ submit.disabled=true;note.textContent='Отправка…';
+ try{
+ let s=await(await fetch(api,{method:'POST',body:JSON.stringify({key,i,at:stateAt,reason:$('reason').value.trim(),when:$('when').value})})).json();
+ if(s.error){note.textContent=s.error;await refresh();return}
+ render(s);note.textContent='Решение сохранено. Уведомление отправлено.';
+ }catch{note.textContent='Проверьте статус перед повторной отправкой.';await refresh()}finally{submit.disabled=false}
+};
+}</script>
 </html>
