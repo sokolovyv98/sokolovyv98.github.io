@@ -14,7 +14,8 @@ section{padding:18px 22px;background:#ffe8e8;border-radius:20px;margin-top:24px}
 <h1>Условия сервиса «Зови»</h1>
 <p>«Зови» помогает создать интерактивное приглашение на свидание и узнать ответ получателя. Здесь описаны условия использования сервиса на сайте zovi-date.ru.</p>
 <section id="contacts"><h2>Контакты и реквизиты</h2>
-<p id="seller"></p>
+<p id="seller">Самозанятый Соколов Юрий Вадимович</p>
+<!-- ИНН -->
 <p>Вопросы по заказу и возврату — <a href="mailto:sokolov.yv98@gmail.com">sokolov.yv98@gmail.com</a><br><a href="tel:+79507398148">+7 950 739-81-48</a></p></section>
 <h2>Что входит в стоимость</h2>
 <p><b>Классика · 99 ₽</b> — одно приглашение. Получатель может согласиться, предложить другое время или отказаться.</p>
@@ -33,6 +34,4 @@ section{padding:18px 22px;background:#ffe8e8;border-radius:20px;margin-top:24px}
 <p>По этому же адресу можно отказаться от услуги или запросить возврат. При отказе могут учитываться фактически понесённые расходы на исполнение заказа. Если возникла ошибка, проверим заказ и поможем восстановить доступ или оформить возврат. Эти условия не ограничивают права покупателя по закону.</p>
 <h2>Данные приглашения</h2>
 <p>Для работы сервиса содержимое приглашения и ответ обрабатываются в Google Apps Script. Если автор подключил Telegram, бот получает идентификатор чата и отправляет автору ответ. Для удаления приглашения раньше срока свяжитесь с поддержкой.</p>
-<script>
-fetch('https://script.google.com/macros/s/AKfycbwrg6KZXN1LqP_OSsH4kbTkrj0Cnr0WWYpQuwEyuocf_6h-HIyscJtSwNUETqpf_zsX/exec',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(data=>data.seller||'').then(v=>{if(v.trim())document.getElementById('seller').textContent=v.trim()}).catch(()=>{})
-</script></body></html>
+</body></html>
