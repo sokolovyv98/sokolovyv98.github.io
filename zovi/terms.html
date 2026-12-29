@@ -15,7 +15,7 @@ section{padding:18px 22px;background:#ffe8e8;border-radius:20px;margin-top:24px}
 <p>«Зови» помогает создать интерактивное приглашение на свидание и узнать ответ получателя. Здесь описаны условия использования сервиса на сайте zovi-date.ru.</p>
 <section id="contacts"><h2>Контакты и реквизиты</h2>
 <p id="seller"></p>
-<p>Вопросы по заказу и возврату — <a href="mailto:sokolov.yv98@gmail.com">sokolov.yv98@gmail.com</a></p></section>
+<p>Вопросы по заказу и возврату — <a href="mailto:sokolov.yv98@gmail.com">sokolov.yv98@gmail.com</a><br><a href="tel:+79507398148">+7 950 739-81-48</a></p></section>
 <h2>Что входит в стоимость</h2>
 <p><b>Классика · 99 ₽</b> — одно приглашение. Получатель может согласиться, предложить другое время или отказаться.</p>
 <p><b>Безотказный · 150 ₽</b> — одно приглашение с игровой кнопкой «Нет» и подарком с запиской. Кнопка убегает и не отправляет отказ. Только явное согласие отправляет положительный ответ. Тариф не гарантирует согласия или встречи.</p>
@@ -34,5 +34,5 @@ section{padding:18px 22px;background:#ffe8e8;border-radius:20px;margin-top:24px}
 <h2>Данные приглашения</h2>
 <p>Для работы сервиса содержимое приглашения и ответ обрабатываются в Google Apps Script. Если автор подключил Telegram, бот получает идентификатор чата и отправляет автору ответ. Для удаления приглашения раньше срока свяжитесь с поддержкой.</p>
 <script>
-fetch('./seller.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v.trim())document.getElementById('seller').textContent=v.trim()}).catch(()=>{})
+fetch('https://script.google.com/macros/s/AKfycbwrg6KZXN1LqP_OSsH4kbTkrj0Cnr0WWYpQuwEyuocf_6h-HIyscJtSwNUETqpf_zsX/exec',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(data=>data.seller||'').then(v=>{if(v.trim())document.getElementById('seller').textContent=v.trim()}).catch(()=>{})
 </script></body></html>
